@@ -25,6 +25,17 @@ for (const part of REQUIRED) {
   }
 }
 
+// Enforce the judge's originality criterion (criterion 4) in code: the line
+// must not fall back on the snow / cold / fish jokes a hundred other lines
+// will reach for. "Ice" itself is the product, so it is allowed; the ban
+// covers the cliché carriers around it.
+const BANNED = ["snow", "fish", "freezing", "shiver", "frost", "chilly"];
+for (const word of BANNED) {
+  if (line.toLowerCase().includes(word)) {
+    throw new Error(`entry must not use the cliché word ${word}`);
+  }
+}
+
 if (line !== line.trim()) {
   throw new Error("entry must not start or end with whitespace");
 }
